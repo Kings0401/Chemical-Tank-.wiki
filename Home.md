@@ -29,7 +29,7 @@ El sistema cuenta con salidas, en este caso los actuadores (leds), que se encien
 **Tabla de Sensores y Actuadores**  
 <img width="802" height="272" alt="Screenshot 2025-09-25 120815" src="https://github.com/user-attachments/assets/c5888e5b-3ef3-4d73-b599-0668e5a53a4f" />
 
-### Diseño Lógico del circuito Compuertas  
+## Diseño Lógico del circuito Compuertas  
 
 **Tabla de verdad**
 
@@ -49,7 +49,7 @@ A partir de la tabla de verdad definida para los sensores B1, B2 y B3, se constr
 
 **Circuito Lógico**
 
-<img width="1046" height="1020" alt="Screenshot 2025-09-25 120838" src="https://github.com/user-attachments/assets/e3ff7607-346d-40cb-8506-c338148bbe48" />
+<img width="500" alt="Screenshot 2025-09-25 120838" src="https://github.com/user-attachments/assets/e3ff7607-346d-40cb-8506-c338148bbe48" />
  
 
 #### Explicación de cada salida:  
@@ -83,55 +83,69 @@ De este análisis se definieron cinco condiciones:
 
 Este circuito y análisis fue el paso intermedio antes de programar el PLC en Ladder, y garantiza que la lógica combinacional cumpla con los requisitos de seguridad y funcionamiento del tanque.  
 
-## 💻 Implementación en CODESYS  
+## Implementación en CODESYS  
 
-### 🔹 Programación en Ladder  
-Se programó el PLC en **Ladder**, asignando cada condición a un actuador específico.  
+### Programación en Ladder  
+Se programó el PLC en Ladder, asignando cada condición a un actuador específico.  
 
-📸 **Diagrama en Ladder (CODESYS)**  
-![Ladder](./Screenshot%202025-09-25%20121745.png)  
+**Diagrama en Ladder (CODESYS)**  
+<img width="500" alt="Screenshot 2025-09-25 121039" src="https://github.com/user-attachments/assets/f9e96f53-aca1-4bec-8f03-db2b28f67ac9" />
 
-### 🔹 Visualización en HMI  
-Una vez programado el Ladder, se construyó la **visualización HMI en CODESYS**.  
+Para la parte de definición de variables se dejan todas en tipo booleano ya que solo necesitamos un valor de 1 o 0.
+
+### Visualización en HMI  
+Una vez programado el Ladder, se construyó la visualización HMI en CODESYS.  
 
 Cada actuador tiene un color distintivo:  
 - Verde → Correcto  
 - Azul → Muy Bajo  
-- Amarillo/Marrón → Muy Alto  
+- Naranja → Muy Alto  
 - Blanco → Vacío  
-- Rojo → Error  
+- Rojo → Error
 
-#### 📸 Ejemplos de funcionamiento:  
+#### Visualización del HMI apagado
+<img width="500" alt="Screenshot 2025-09-25 121102" src="https://github.com/user-attachments/assets/0124ced4-2e5b-4e2d-bcd6-385a6618c214" />
+
+
+#### Ejemplos de funcionamiento:  
 - **Muy Bajo**  
-![Muy Bajo](./Screenshot%202025-09-25%20121328.png)  
+<img width="500" alt="Screenshot 2025-09-25 121328" src="https://github.com/user-attachments/assets/4b3a5b69-a4c2-4249-9172-197c62ced827" />
 
 - **Correcto**  
-![Correcto](./Screenshot%202025-09-25%20121343.png)  
+<img width="500" alt="Screenshot 2025-09-25 121343" src="https://github.com/user-attachments/assets/a665bb46-48fb-48a1-b126-10a56f9ac631" />
 
 - **Muy Alto**  
-![Muy Alto](./Screenshot%202025-09-25%20121357.png)  
+<img width="500" alt="Screenshot 2025-09-25 121357" src="https://github.com/user-attachments/assets/5f1f8fc7-a9e4-456a-85b0-8a9eea2a243a" />
 
 - **Vacío**  
-![Vacío](./Screenshot%202025-09-25%20121413.png)  
+<img width="500" alt="Screenshot 2025-09-25 121304" src="https://github.com/user-attachments/assets/6eda3d79-18af-4100-a15e-621a908e57a8" />
 
-- **Error**  
-![Error](./Screenshot%202025-09-25%20121413.png)  
+- **Error**
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5b408e6d-1630-4c01-98e6-a3ebc89766bf" alt="Error: B2=1 con B1=0" width="220" />
+  <img src="https://github.com/user-attachments/assets/11639cd9-7929-4454-8252-146d34347e8b" alt="Error: B3=1 con B2=0" width="220" />
+  <img src="https://github.com/user-attachments/assets/7db0ca26-ef18-4054-a0dc-0b91f14a82db" alt="Error: B3=1 con B2=0 (variante)" width="220" />
+  <img src="https://github.com/user-attachments/assets/0e84f3b2-7cbe-49b4-857f-e7232e6903bc" alt="Error combinado" width="220" />
+</p>
 
 Esto permitió comprender de forma clara cómo respondía el sistema en tiempo real.  
 
----
 
-## 🔌 Validación con OPENPLC  
+## Validación con OPENPLC  
 
-### 🔹 ¿Qué es OPENPLC?  
-**OPENPLC** es una plataforma de código abierto que permite ejecutar programas de PLC en un entorno real.  
+### ¿Qué es OPENPLC?  
+OPENPLC es una plataforma de código abierto que permite ejecutar programas de PLC en un entorno real.  
 
-### 🔹 Prueba con OPENPLC  
-1. Se exportó el programa desde **CODESYS**.  
-2. Se cargó en **OPENPLC**.  
-3. Se probaron diferentes combinaciones de switches para validar los estados.  
+### Prueba con OPENPLC  
+1. Se declararon y definieron las variables, con sus nombres, clases, ubicación del Arduino y descripciones.
+<img width="600" alt="Screenshot 2025-09-25 120739" src="https://github.com/user-attachments/assets/59814aa5-11c7-4288-bc89-1b56936f5a5e" />
 
-📸 **Validación en OPENPLC**  
+2. Se recreo el mismo diagrama Ladder que hemos estado utilizando en OPENPLC.
+<img width="500" alt="Screenshot 2025-09-25 120651" src="https://github.com/user-attachments/assets/4941db05-7a5f-4fc1-b1ef-33865eee90ba" />
+ 
+
+**Validación en OPENPLC**  
 ![OPENPLC](./Screenshot%202025-09-25%20121745.png)  
 
 La validación confirmó que el programa respondía adecuadamente.  
