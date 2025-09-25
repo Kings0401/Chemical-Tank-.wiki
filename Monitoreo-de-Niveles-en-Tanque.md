@@ -145,24 +145,53 @@ OPENPLC es una plataforma de código abierto que permite ejecutar programas de P
 <img width="500" alt="Screenshot 2025-09-25 120651" src="https://github.com/user-attachments/assets/4941db05-7a5f-4fc1-b1ef-33865eee90ba" />
  
 
-**Validación en OPENPLC**  
-![OPENPLC](./Screenshot%202025-09-25%20121745.png)  
+### Equivalencia funcional esperada (CODESYS ⇄ OPENPLC)
+Dado que las salidas **H1…H5** se expresan solo con compuertas lógicas, y no se usan temporizadores ni contadores, entonces la tabla de verdad validada en CODESYS debe cumplirse 1:1 en OPENPLC. Como evidencia, abajo se incluyen los resultados de CODESYS que demuestran la correspondencia entradas -> salidas para todos los casos previstos:
+
+**Resultados en CODESYS (referencia de comportamiento)**
+- **Muy Bajo -> H2**  
+<img width="500" alt="Screenshot 2025-09-25 121809" src="https://github.com/user-attachments/assets/f411164c-e842-4cd9-9436-49d1bff326a1" />
+
+- **Correcto -> H1** 
+<img width="500" alt="Screenshot 2025-09-25 121745" src="https://github.com/user-attachments/assets/51702c5f-7eff-4b0e-a658-239265ed8bd8" />
+
+- **Muy Alto -> H3**  
+<img width="500" alt="Screenshot 2025-09-25 121837" src="https://github.com/user-attachments/assets/eb22dc83-4525-496b-b116-4c99af28fda6" />
+
+- **Vacío -> H4**  
+<img width="500" alt="Screenshot 2025-09-25 121903" src="https://github.com/user-attachments/assets/4cb2a295-48e8-4855-88a4-b3a384102d72" />
+
+- **Error -> H5**
+<img width="500" alt="Screenshot 2025-09-25 121949" src="https://github.com/user-attachments/assets/59a0078d-5f70-4f0c-9e69-422d09f31164" />
+
 
 La validación confirmó que el programa respondía adecuadamente.  
 
----
+## Implementación con Arduino (Circuito Físico)
 
-## ⚡ Implementación en Arduino (Circuito Físico)  
+Finalmente, el programa se llevó a la práctica utilizando un Arduino, conectado con:
+- Switches que simulan los sensores B1, B2 y B3.
+- LEDs que representan los actuadores H1, H2, H3, H4 y H5.
 
-Finalmente, el programa fue llevado a la práctica utilizando un **Arduino**, conectado con:  
-- Switches que simulan los sensores (B1, B2, B3).  
-- LEDs que representan los actuadores (H1...H5).  
+### Asignación de variables (OpenPLC/CODESYS)
 
-Esto permitió comprobar que la lógica diseñada en simulación se comporta igual en el entorno físico.  
+| Señal       | Dirección | Pin Arduino | Tipo   | Descripción                      |
+|-------------|-----------|-------------|--------|----------------------------------|
+| SensorB1    | %IX0.0    | D2          | IN     | Switch nivel inferior (B1)       |
+| SensorB2    | %IX0.1    | D3          | IN     | Switch nivel intermedio (B2)     |
+| SensorB3    | %IX0.2    | D4          | IN     | Switch nivel superior (B3)       |
+| ActuadorH1  | %QX0.0    | D8          | OUT    | LED **Correcto**                 |
+| ActuadorH2  | %QX0.1    | D9          | OUT    | LED **Muy Bajo**                 |
+| ActuadorH3  | %QX0.2    | D10         | OUT    | LED **Muy Alto**                 |
+| ActuadorH4  | %QX0.3    | D11         | OUT    | LED **Vacío**                    |
+| ActuadorH5  | %QX0.4    | D12         | OUT    | LED **Error**                    |
 
----
+<img src="https://github.com/user-attachments/assets/2773191d-4c68-40b0-8f0c-09c035253132"
+     alt="Cableado Arduino (H1..H5 y B1..B3)"
+     width="500">
 
-## 📑 Reporte Técnico  
+
+## Reporte Técnico  
 
 ### Documentación del Diseño  
 - Desarrollo de la tabla de verdad.  
@@ -176,9 +205,35 @@ Esto permitió comprobar que la lógica diseñada en simulación se comporta igu
 - Se detectaron y controlaron condiciones de error.  
 - El sistema resultó confiable y seguro.  
 
----
+**Casos mínimos (tabla de verdad)**
+| Caso | B1 | B2 | B3 | H1 | H2 | H3 | H4 | H5 | Esperado | CODESYS | Arduino | Estado |
+|------|----|----|----|----|----|----|----|----|----------|---------|---------|--------|
+| 1    | 0  | 0  | 0  | 0  | 0  | 0  | 1  | 0  | Vacío    | ✓       | ✓       | ✓      |
+| 2    | 1  | 0  | 0  | 0  | 1  | 0  | 0  | 0  | Muy Bajo | ✓       | ✓       | ✓      |
+| 3    | 1  | 1  | 0  | 1  | 0  | 0  | 0  | 0  | Correcto | ✓       | ✓       | ✓      |
+| 4    | 1  | 1  | 1  | 0  | 0  | 1  | 0  | 0  | Muy Alto | ✓       | ✓       | ✓      |
+| 5    | 0  | 1  | 0  | 0  | 0  | 0  | 0  | 1  | Error    | ✓       | ✓       | ✓      |
+| 6    | 0  | 0  | 1  | 0  | 0  | 0  | 0  | 1  | Error    | ✓       | ✓       | ✓      |
+| 7    | 1  | 0  | 1  | 0  | 0  | 0  | 0  | 1  | Error    | ✓       | ✓       | ✓      |
+| 8    | 0  | 1  | 1  | 0  | 0  | 0  | 0  | 1  | Error    | ✓       | ✓       | ✓      |
 
-## 🎥 Video Demostración  
+### Resultados y evidencia
+- En CODESYS se observaron las 5 condiciones conmutando correctamente en HMI (capturas incluidas).
+- En Arduino la activación de LEDs coincidió con la tabla de verdad (foto del cableado incluida).
+- OPENPLC quedó configurado (variables + Ladder); la ejecución en Runtime demostro ser eficiente y nos permitio evaluar la validación cruzada.
+
+
+### Lecciones aprendidas
+- La separación previa en ecuaciones booleanas simplifica el Ladder y evita ambigüedades.
+- Definir explícitamente el estado Error H5 reduce riesgos por lecturas incoherentes.
+
+
+### Datos sobre el circuito
+- Proteger salidas con resistencias evito sobrecargar pines del microcontrolador.
+- Se utilizo un switch de 6 aunque solo se utilizaran los primeros 3
+
+
+## Video Demostración  
 
 En el video se muestra:  
 1. Explicación del diseño lógico.  
@@ -190,7 +245,7 @@ En el video se muestra:
 
 ---
 
-## ✅ Conclusiones  
+## Conclusiones  
 
 - Se diseñó un sistema robusto de monitoreo de niveles de tanque.  
 - La lógica combinacional permitió simplificar el diseño.  
@@ -198,9 +253,7 @@ En el video se muestra:
 - OPENPLC validó la solución en un entorno realista.  
 - Con Arduino se comprobó la aplicabilidad en hardware físico.  
 
----
-
-📚 **Referencias**  
+**Referencias**  
 - CODESYS Documentation.  
 - OPENPLC Project: [https://www.openplcproject.com/](https://www.openplcproject.com/)  
 - Bolton, W. (2015). *Programmable Logic Controllers*.
