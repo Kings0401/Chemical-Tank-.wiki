@@ -170,8 +170,8 @@ La validación confirmó que el programa respondía adecuadamente.
 ## Implementación con Arduino (Circuito Físico)
 
 Finalmente, el programa se llevó a la práctica utilizando un Arduino, conectado con:
-- Switches que simulan los sensores B1, B2 y B3.
-- LEDs que representan los actuadores H1, H2, H3, H4 y H5.
+- Switches que simulan los sensores B1, B2 y B3 con una resistencia de 330 ohms para cada switch.
+- LEDs que representan los actuadores H1, H2, H3, H4 y H5 con resistencias de 220 ohms.
 
 ### Asignación de variables (OpenPLC/CODESYS)
 
