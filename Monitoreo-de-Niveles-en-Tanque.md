@@ -255,5 +255,5 @@ En el video se muestra:
 - OPENPLC Project: [https://www.openplcproject.com/](https://www.openplcproject.com/)  
 - Bolton, W. (2015). Programmable Logic Controllers.
 - CODESYS (Documentación oficial): [https://www.codesys.com/](https://www.codesys.com/)
-- Arduino Reference – pinMode / INPUT_PULLUP: [https://www.arduino.cc/reference/en/language/functions/digital-io/pinmode/](https://www.arduino.cc/reference/en/language/functions/digital-io/pinmode/)
+- Arduino Reference – pinMode / INPUT_PULLUP: [https://docs.arduino.cc/language-reference/en/functions/digital-io/pinMode/](https://docs.arduino.cc/language-reference/en/functions/digital-io/pinMode/)
 - Cálculo de resistencia para LED (Ohm): guía básica en Arduino/Tutorials.
