@@ -3,7 +3,7 @@
 ## Introducción  
 En la industria, es fundamental garantizar el control preciso de los niveles de los tanques de almacenamiento. Un error en la medición o interpretación de los niveles puede resultar en pérdidas de producto, riesgos de seguridad e incluso fallas en los equipos.  
 
-Este proyecto busca implementar un sistema automatizado que permita supervisar el nivel de un tanque utilizando sensores de nivel representados mediante switches, un PLC programado en Ladder Online, y una interfaz HMI desarrollada en CODESYS, validando posteriormente su funcionamiento en OPENPLC con hardware real a través de un Arduino, leds y un switch.  
+Este proyecto busca implementar un sistema automatizado que permita supervisar el nivel de un tanque utilizando sensores de nivel representados mediante switches, un PLC programado en lenguaje Ladder, y una interfaz HMI desarrollada en CODESYS, validando posteriormente su funcionamiento en OPENPLC con hardware real a través de un Arduino, leds y un switch.  
 
 El sistema está diseñado con lógica combinacional, lo que significa que las salidas, en este caso los actuadores, dependen únicamente de las combinaciones actuales de entradas, los sensores, sin memoria de estados previos.  
 
@@ -29,7 +29,7 @@ El sistema cuenta con salidas, en este caso los actuadores (leds), que se encien
 **Tabla de Sensores y Actuadores**  
 <img width="802" height="272" alt="Screenshot 2025-09-25 120815" src="https://github.com/user-attachments/assets/c5888e5b-3ef3-4d73-b599-0668e5a53a4f" />
 
-## Diseño Lógico del circuito Compuertas  
+## Diseño lógico con compuertas  
 
 **Tabla de verdad**
 
@@ -241,9 +241,7 @@ En el video se muestra:
 3. Validación con OPENPLC.  
 4. Implementación física con Arduino.  
 
-🔗 [Video de Demostración en YouTube/Teams](*enlace pendiente*)  
-
----
+[Video de Demostración Chemical Tank en YouTube](https://youtu.be/f_8hdQlwfdA)  
 
 ## Conclusiones  
 
@@ -253,7 +251,9 @@ En el video se muestra:
 - OPENPLC validó la solución en un entorno realista.  
 - Con Arduino se comprobó la aplicabilidad en hardware físico.  
 
-**Referencias**  
-- CODESYS Documentation.  
+**Referencias**    
 - OPENPLC Project: [https://www.openplcproject.com/](https://www.openplcproject.com/)  
-- Bolton, W. (2015). *Programmable Logic Controllers*.
+- Bolton, W. (2015). Programmable Logic Controllers.
+- CODESYS (Documentación oficial): [https://www.codesys.com/]
+- Arduino Reference – pinMode / INPUT_PULLUP: [https://www.arduino.cc/reference/en/language/functions/digital-io/pinmode/]
+- Cálculo de resistencia para LED (Ohm): guía básica en Arduino/Tutorials.
